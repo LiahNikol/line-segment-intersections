@@ -192,6 +192,8 @@ class AVLTree:
         restructureStart = None
         self.size -= 1
         node = self.get(segment)
+        if node == None:
+            return
         segment.node = None
 
         # Perform removal of the node
@@ -259,6 +261,8 @@ class AVLTree:
         return
         
     def swap(self, seg1, seg2):
+        if seg1.node == None or seg2.node == None:
+            return
         seg1.node.value = seg2
         seg2.node.value = seg1
         temp = seg1.node
@@ -269,6 +273,8 @@ class AVLTree:
     def findAbove(self, segment):
         # leftmost child of the right subtree
         node = self.get(segment)
+        if node == None:
+            return None
         if node.right == None:
             if node.parent == None:
                 return None
@@ -285,12 +291,14 @@ class AVLTree:
         aboveNode = node.right
         while aboveNode.left != None:
             aboveNode = aboveNode.left
-    
-        return aboveNode.value
+
+        return aboveNode.value if aboveNode != None else None
     
     def findBelow(self, segment):
         # rightmost child of the right subtree
         node = self.get(segment)
+        if node == None:
+            return None
         if node.left == None:
             if node.parent == None:
                 return None
@@ -307,6 +315,6 @@ class AVLTree:
         belowNode = node.left
         while belowNode.right != None:
             belowNode = belowNode.right
-    
-        return belowNode.value
+
+        return belowNode.value if belowNode != None else None
     

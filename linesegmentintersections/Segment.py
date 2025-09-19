@@ -76,6 +76,8 @@ def intersects(segA, segB):
             yi_B = b_left[1] - slopeB * b_left[0]
 
             # Calculate intersection point
+            if slopeA - slopeB == 0:  # Parallel lines
+                return None
             x_coord = (yi_B - yi_A) / (slopeA - slopeB)
             y_coord = slopeA * x_coord + yi_A
 
